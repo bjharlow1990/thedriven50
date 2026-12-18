@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Driven 50 — Driven Health &amp; Performance</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            driven: {
+              navy: '#1E293B',
+              'navy-dark': '#0F172A',
+              copper: '#B47B4C',
+              'copper-dark': '#9A663B',
+              'copper-light': '#F6EFE8',
+              slate: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle range slider styling matching Driven Copper/Navy theme */
+    input[type="range"].driven-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"].driven-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #B47B4C;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"].driven-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #B47B4C;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.25);
+      cursor: pointer;
+    }
+    /* Smooth scrollbar hiding for tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-driven-slate text-driven-navy font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Branded Header -->
+  <header class="bg-driven-navy text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-4 py-3 sm:py-4">
+      <!-- Top Row: Brand Identity & Save Indicator -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Custom SVG Kettlebell Emblem -->
+          <div class="w-11 h-11 rounded-xl bg-driven-navy-dark border border-slate-700 flex items-center justify-center shrink-0 shadow-inner">
+            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Driven Health and Performance Kettlebell Emblem">
+              <!-- Kettlebell Handle -->
+              <path d="M21 24C21 15.7157 25.9249 10 32 10C38.0751 10 43 15.7157 43 24" stroke="#B47B4C" stroke-width="5.5" stroke-linecap="round"/>
+              <!-- Kettlebell Body -->
+              <path d="M18.5 23.5H45.5C50.2 28.2 53 34.6 53 41.5C53 50.6127 43.598 56 32 56C20.402 56 11 50.6127 11 41.5C11 34.6 13.8 28.2 18.5 23.5Z" fill="#B47B4C" fill-opacity="0.18" stroke="#B47B4C" stroke-width="3.5" stroke-linejoin="round"/>
+              <!-- Stylized Leaf / D-Emblem inside -->
+              <path d="M32 31C37.5 31 41 35 41 40.5C41 46 37.5 49.5 32 49.5C26.5 49.5 23 46 23 40.5C23 35 26.5 31 32 31Z" stroke="#F8FAFC" stroke-width="2.5"/>
+              <path d="M32 34V46.5M32 38L36.5 35.5M32 42L27.5 39.5" stroke="#B47B4C" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight truncate">The Driven 50</h1>
+            <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-driven-copper truncate">Driven Health &amp; Performance</p>
+          </div>
+        </div>
+
+        <!-- Live Save Indicator + Days Won Badge -->
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="save-indicator" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300 bg-slate-800/80 border border-slate-700 px-2.5 py-1 rounded-full transition-opacity duration-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Saved
+          </span>
+          <div class="bg-driven-copper/20 border border-driven-copper/50 px-3 py-1 rounded-xl text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-driven-copper leading-none">Days Won</div>
+            <div class="text-sm sm:text-base font-extrabold text-white leading-tight"><span id="days-won-count">0</span><span class="text-slate-400 font-semibold text-xs"> / 50</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 1–50 Selector & Phase Bar -->
+      <div class="mt-3 pt-3 border-t border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2">
+          <button id="prev-day-btn" type="button" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-white border border-slate-700 transition" aria-label="Previous Day">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <select id="day-selector" aria-label="Select Program Day" class="flex-1 sm:flex-none bg-slate-800 text-white text-sm font-bold border border-slate-600 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-driven-copper">
+            <!-- Populated via JS: Day 1 to Day 50 -->
+          </select>
+          <button id="next-day-btn" type="button" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-white border border-slate-700 transition" aria-label="Next Day">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <span id="phase-badge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-driven-copper text-white shadow-sm">
+            Phase 1: Elimination
+          </span>
+          <span id="day-won-badge" class="hidden inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500 text-white shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Day Won!
+          </span>
+        </div>
+      </div>
+
+      <!-- Daily Completion Progress Bar -->
+      <div class="mt-3">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-300 mb-1">
+          <span>Day <span id="progress-day-label">1</span> Progress</span>
+          <span id="progress-text">0 / 6 Standards (0%)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+          <div id="progress-bar" class="h-full bg-driven-copper rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white border-b border-slate-200 sticky top-[168px] sm:top-[150px] z-20 shadow-sm">
+    <div class="max-w-3xl mx-auto px-2 sm:px-4">
+      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-2" role="tablist">
+        <button type="button" data-tab="checklist" class="tab-btn flex-1 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-driven-navy text-white">
+          Checklist
+        </button>
+        <button type="button" data-tab="food" class="tab-btn flex-1 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+          Food &amp; Feel
+        </button>
+        <button type="button" data-tab="reintro" class="tab-btn flex-1 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+          Reintro Log
+        </button>
+        <button type="button" data-tab="weekly" class="tab-btn flex-1 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+          Weekly Summary
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="max-w-3xl w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- ================= TAB 1: DAILY CHECKLIST ================= -->
+    <section id="tab-checklist" class="tab-panel space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-driven-navy">6 Daily Non-Negotiables</h2>
+            <p class="text-xs text-slate-500">Check off all 6 standards to earn a <strong>Day Won</strong>.</p>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-driven-copper bg-driven-copper-light px-2.5 py-1 rounded-lg">
+            Day <span id="checklist-day-num">1</span>
+          </span>
+        </div>
+
+        <div class="space-y-2.5" id="checklist-items">
+          <!-- 1. Nutrition -->
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 hover:border-driven-copper/60 bg-slate-50/50 cursor-pointer transition select-none">
+            <input type="checkbox" data-std="nutrition" class="std-checkbox mt-0.5 w-5 h-5 rounded border-slate-300 text-driven-copper accent-[#B47B4C] focus:ring-driven-copper shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-bold text-driven-navy">1. Nutrition (100% On-Protocol)</div>
+              <div class="text-xs text-slate-500 mt-0.5">Whole, minimally processed Phase 1 foods (incl. organic pasture-raised eggs).</div>
+            </div>
+          </label>
+
+          <!-- 2. Biofeedback & Food Logging -->
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 hover:border-driven-copper/60 bg-slate-50/50 cursor-pointer transition select-none">
+            <input type="checkbox" data-std="logging" class="std-checkbox mt-0.5 w-5 h-5 rounded border-slate-300 text-driven-copper accent-[#B47B4C] focus:ring-driven-copper shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-bold text-driven-navy">2. Biofeedback &amp; Food Logging</div>
+              <div class="text-xs text-slate-500 mt-0.5">Record meals and post-meal energy, digestion, and satiety feel.</div>
+            </div>
+          </label>
+
+          <!-- 3. Movement -->
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 hover:border-driven-copper/60 bg-slate-50/50 cursor-pointer transition select-none">
+            <input type="checkbox" data-std="movement" class="std-checkbox mt-0.5 w-5 h-5 rounded border-slate-300 text-driven-copper accent-[#B47B4C] focus:ring-driven-copper shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-bold text-driven-navy">3. Movement (45 Minutes)</div>
+              <div class="text-xs text-slate-500 mt-0.5">Intentional training, strength work, or brisk outdoor walk.</div>
+            </div>
+          </label>
+
+          <!-- 4. Hydration with Interactive 10+ Cup Tap-Tracker -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+            <label class="flex items-start gap-3.5 cursor-pointer select-none">
+              <input type="checkbox" data-std="hydration" class="std-checkbox mt-0.5 w-5 h-5 rounded border-slate-300 text-driven-copper accent-[#B47B4C] focus:ring-driven-copper shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-bold text-driven-navy">4. Hydration (8–10+ Cups)</span>
+                  <span class="text-xs font-extrabold text-driven-copper"><span id="water-count-label">0</span> / 10+ cups</span>
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">Tap cups below to track your daily filtered water &amp; mineral intake.</div>
+              </div>
+            </label>
+            <!-- Interactive Cup Grid -->
+            <div id="water-cups-grid" class="mt-3 grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- 5. Growth Study -->
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 hover:border-driven-copper/60 bg-slate-50/50 cursor-pointer transition select-none">
+            <input type="checkbox" data-std="growth" class="std-checkbox mt-0.5 w-5 h-5 rounded border-slate-300 text-driven-copper accent-[#B47B4C] focus:ring-driven-copper shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-bold text-driven-navy">5. Growth Study (15 Minutes)</div>
+              <div class="text-xs text-slate-500 mt-0.5">Read, listen, or learn about nutrition, mindset, or performance.</div>
+            </div>
+          </label>
+
+          <!-- 6. Recovery -->
+          <label class="flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 hover:border-driven-copper/60 bg-slate-50/50 cursor-pointer transition select-none">
+            <input type="checkbox" data-std="recovery" class="std-checkbox mt-0.5 w-5 h-5 rounded border-slate-300 text-driven-copper accent-[#B47B4C] focus:ring-driven-copper shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-bold text-driven-navy">6. Recovery (5–10 Minutes)</div>
+              <div class="text-xs text-slate-500 mt-0.5">Breathwork, mobility, stretching, or nervous system down-regulation.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Quick Workout Notes & Sleep Hours Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-driven-navy mb-3">Movement &amp; Sleep Notes</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="workout-notes" class="block text-xs font-bold text-slate-600 mb-1">Workout / Movement Notes</label>
+            <input id="workout-notes" type="text" placeholder="e.g., 45m kettlebell conditioning + 10m walk" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper focus:border-driven-copper" />
+          </div>
+          <div>
+            <label for="sleep-hours" class="block text-xs font-bold text-slate-600 mb-1">Sleep Last Night (hrs)</label>
+            <input id="sleep-hours" type="number" step="0.5" min="0" max="24" placeholder="7.5" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper focus:border-driven-copper" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: DAILY FOOD & BIOFEEDBACK LOG ================= -->
+    <section id="tab-food" class="tab-panel hidden space-y-4">
+      <!-- Log Meal Form -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <h2 class="text-base sm:text-lg font-extrabold text-driven-navy mb-1">Log a Meal &amp; Post-Meal Feel</h2>
+        <p class="text-xs text-slate-500 mb-4">Note what you ate and how your body responded <strong>30–60 minutes after eating</strong>.</p>
+
+        <form id="meal-form" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="meal-type" class="block text-xs font-bold text-slate-600 mb-1">Meal Type</label>
+              <select id="meal-type" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-driven-copper">
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Snack">Snack / Fuel</option>
+              </select>
+            </div>
+            <div>
+              <label for="meal-time" class="block text-xs font-bold text-slate-600 mb-1">Time</label>
+              <input id="meal-time" type="time" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-driven-copper" />
+            </div>
+          </div>
+
+          <div>
+            <label for="meal-ingredients" class="block text-xs font-bold text-slate-600 mb-1">Whole-Food Ingredients &amp; Portions</label>
+            <textarea id="meal-ingredients" rows="2" required placeholder="e.g., 3 organic pasture-raised eggs, spinach, half avocado, olive oil, blueberries" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper"></textarea>
+          </div>
+
+          <!-- Post-Meal Biofeedback Tags -->
+          <div>
+            <span class="block text-xs font-bold text-slate-600 mb-1.5">Post-Meal Biofeedback (30–60 min after eating)</span>
+            <div class="flex flex-wrap gap-2" id="bio-tags-group">
+              <button type="button" data-tag="Steady Energy" class="bio-tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 bg-white hover:border-driven-copper transition">Steady Energy</button>
+              <button type="button" data-tag="Light / Zero Bloat" class="bio-tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 bg-white hover:border-driven-copper transition">Light / Zero Bloat</button>
+              <button type="button" data-tag="Satisfied 3–4h" class="bio-tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 bg-white hover:border-driven-copper transition">Satisfied 3–4h</button>
+              <button type="button" data-tag="Bloated" class="bio-tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 bg-white hover:border-rose-400 transition">Bloated</button>
+              <button type="button" data-tag="Sluggish / Fog" class="bio-tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 bg-white hover:border-rose-400 transition">Sluggish / Fog</button>
+              <button type="button" data-tag="Cravings" class="bio-tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 bg-white hover:border-rose-400 transition">Cravings</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="meal-notes" class="block text-xs font-bold text-slate-600 mb-1">Additional Post-Meal Notes (Optional)</label>
+            <input id="meal-notes" type="text" placeholder="Any stomach comfort, mood, or recovery observations..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper" />
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-driven-navy hover:bg-driven-navy-dark active:scale-[0.99] text-white font-bold text-sm shadow-sm transition">
+            + Add Meal to Day <span class="current-day-inline">1</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Logged Meals List -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-driven-navy">Logged Meals (Day <span class="current-day-inline">1</span>)</h3>
+          <span id="meal-count-badge" class="text-xs font-bold text-slate-500">0 meals</span>
+        </div>
+        <div id="meals-list" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Evening Biofeedback 1–10 Sliders -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <h3 class="text-base font-extrabold text-driven-navy mb-1">Evening Biofeedback Ratings (1–10)</h3>
+        <p class="text-xs text-slate-500 mb-4">Slide to rate how you felt overall today (1 = Poor, 10 = Optimal).</p>
+
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label for="slider-energy" class="text-sm font-bold text-driven-navy">Energy &amp; Training Output</label>
+              <span class="text-sm font-extrabold text-driven-copper"><span id="val-energy">7</span> / 10</span>
+            </div>
+            <input id="slider-energy" type="range" min="1" max="10" value="7" class="driven-slider bio-slider" data-metric="energy" />
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label for="slider-digestion" class="text-sm font-bold text-driven-navy">Digestion &amp; Gut Comfort</label>
+              <span class="text-sm font-extrabold text-driven-copper"><span id="val-digestion">7</span> / 10</span>
+            </div>
+            <input id="slider-digestion" type="range" min="1" max="10" value="7" class="driven-slider bio-slider" data-metric="digestion" />
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label for="slider-sleep" class="text-sm font-bold text-driven-navy">Sleep Quality &amp; Recovery</label>
+              <span class="text-sm font-extrabold text-driven-copper"><span id="val-sleep">7</span> / 10</span>
+            </div>
+            <input id="slider-sleep" type="range" min="1" max="10" value="7" class="driven-slider bio-slider" data-metric="sleep" />
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label for="slider-clarity" class="text-sm font-bold text-driven-navy">Mental Clarity &amp; Mood</label>
+              <span class="text-sm font-extrabold text-driven-copper"><span id="val-clarity">7</span> / 10</span>
+            </div>
+            <input id="slider-clarity" type="range" min="1" max="10" value="7" class="driven-slider bio-slider" data-metric="clarity" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Food Insights -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <label for="food-insights" class="block text-sm font-extrabold text-driven-navy mb-1">Personal Food Insights</label>
+        <p class="text-xs text-slate-500 mb-2">Foods my body thrived on vs. any triggers noticed today.</p>
+        <textarea id="food-insights" rows="3" placeholder="Build your personal food blueprint here..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper"></textarea>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: REINTRODUCTION LOG (WEEK 7+ / DAYS 43–50) ================= -->
+    <section id="tab-reintro" class="tab-panel hidden space-y-4">
+      <div class="bg-driven-copper-light border border-driven-copper/40 rounded-2xl p-4">
+        <h2 class="text-sm font-extrabold text-driven-navy uppercase tracking-wide">Phase 2: Week 7+ Systematic Reintroduction</h2>
+        <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+          Test <strong>one single paused food</strong> every 3 days. On Day 1 eat 2–3 moderate servings, then return to Phase 1 foods on Days 2–3 while watching for delayed reactions in digestion, energy, sleep, skin, or joints.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <h3 class="text-base font-extrabold text-driven-navy mb-3">Log a Reintroduction Test</h3>
+        <form id="reintro-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="reintro-food" class="block text-xs font-bold text-slate-600 mb-1">Paused Food Being Tested</label>
+              <input id="reintro-food" type="text" required placeholder="e.g., Greek yogurt, tomatoes, oats" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper" />
+            </div>
+            <div>
+              <label for="reintro-date" class="block text-xs font-bold text-slate-600 mb-1">Test Date (Day 1)</label>
+              <input id="reintro-date" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="reintro-digestion" class="block text-xs font-bold text-slate-600 mb-1">Digestion (3-Day Response)</label>
+              <input id="reintro-digestion" type="text" placeholder="e.g., No bloat, normal" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper" />
+            </div>
+            <div>
+              <label for="reintro-energy" class="block text-xs font-bold text-slate-600 mb-1">Energy (3-Day Response)</label>
+              <input id="reintro-energy" type="text" placeholder="e.g., Steady vs. afternoon dip" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper" />
+            </div>
+            <div>
+              <label for="reintro-sleep" class="block text-xs font-bold text-slate-600 mb-1">Sleep (3-Day Response)</label>
+              <input id="reintro-sleep" type="text" placeholder="e.g., Deep sleep, woke rested" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper" />
+            </div>
+            <div>
+              <label for="reintro-skin" class="block text-xs font-bold text-slate-600 mb-1">Skin / Joints (3-Day Response)</label>
+              <input id="reintro-skin" type="text" placeholder="e.g., No stiffness or breakout" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-driven-copper" />
+            </div>
+          </div>
+
+          <div>
+            <label for="reintro-verdict" class="block text-xs font-bold text-slate-600 mb-1">Final Verdict</label>
+            <select id="reintro-verdict" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-driven-copper">
+              <option value="Thrive">Thrive — Keep in regular rotation</option>
+              <option value="Limit">Limit — Occasional / small portion only</option>
+              <option value="Avoid">Avoid — Clear trigger, keep paused</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-driven-navy hover:bg-driven-navy-dark text-white font-bold text-sm shadow-sm transition">
+            + Save Reintroduction Entry
+          </button>
+        </form>
+      </div>
+
+      <!-- Saved Reintroduction Entries -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-driven-navy mb-3">Personal Reintroduction Blueprint</h3>
+        <div id="reintro-list" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: WEEKLY SUMMARY ================= -->
+    <section id="tab-weekly" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-driven-navy">7-Day Rolling Check-In Summary</h2>
+            <p class="text-xs text-slate-500">Covering <strong id="weekly-range-label">Days 1–7</strong> — ready for your Sunday Google Form check-in.</p>
+          </div>
+          <button id="copy-summary-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-driven-copper hover:bg-driven-copper-dark active:scale-95 text-white font-bold text-sm shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+            Copy Summary for Check-In
+          </button>
+        </div>
+
+        <!-- KPI Summary Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5">
+          <div class="bg-driven-navy text-white rounded-xl p-3 text-center col-span-2 sm:col-span-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Days Won</div>
+            <div class="text-2xl font-extrabold text-driven-copper mt-0.5"><span id="wk-days-won">0</span><span class="text-sm text-slate-400"> / 7</span></div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Avg Energy</div>
+            <div class="text-xl font-extrabold text-driven-navy mt-0.5" id="wk-avg-energy">—</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Avg Digestion</div>
+            <div class="text-xl font-extrabold text-driven-navy mt-0.5" id="wk-avg-digestion">—</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Avg Sleep</div>
+            <div class="text-xl font-extrabold text-driven-navy mt-0.5" id="wk-avg-sleep">—</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Avg Clarity</div>
+            <div class="text-xl font-extrabold text-driven-navy mt-0.5" id="wk-avg-clarity">—</div>
+          </div>
+        </div>
+
+        <!-- Copy Preview Box -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Formatted Check-In Text</div>
+          <pre id="weekly-summary-text" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+        </div>
+      </div>
+
+      <!-- Data Backup / Export Notice -->
+      <div class="text-center text-xs text-slate-500 py-2">
+        All entries are saved automatically on this device in <code class="bg-slate-200/70 px-1 rounded">localStorage</code>.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Message Box (replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-driven-navy text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    Message
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_PREFIX = 'driven50_day_';
+      const REINTRO_STORAGE_KEY = 'driven50_reintro_log';
+      const TOTAL_DAYS = 50;
+
+      let currentDay = 1;
+      let selectedBioTags = new Set();
+
+      // DOM References
+      const daySelector = document.getElementById('day-selector');
+      const prevDayBtn = document.getElementById('prev-day-btn');
+      const nextDayBtn = document.getElementById('next-day-btn');
+      const phaseBadge = document.getElementById('phase-badge');
+      const dayWonBadge = document.getElementById('day-won-badge');
+      const daysWonCountEl = document.getElementById('days-won-count');
+      const progressDayLabel = document.getElementById('progress-day-label');
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+      const saveIndicator = document.getElementById('save-indicator');
+      const toastBox = document.getElementById('toast-box');
+
+      const checklistDayNum = document.getElementById('checklist-day-num');
+      const waterCupsGrid = document.getElementById('water-cups-grid');
+      const waterCountLabel = document.getElementById('water-count-label');
+      const workoutNotesInput = document.getElementById('workout-notes');
+      const sleepHoursInput = document.getElementById('sleep-hours');
+
+      const mealForm = document.getElementById('meal-form');
+      const mealTypeInput = document.getElementById('meal-type');
+      const mealTimeInput = document.getElementById('meal-time');
+      const mealIngredientsInput = document.getElementById('meal-ingredients');
+      const mealNotesInput = document.getElementById('meal-notes');
+      const mealsListEl = document.getElementById('meals-list');
+      const mealCountBadge = document.getElementById('meal-count-badge');
+      const foodInsightsInput = document.getElementById('food-insights');
+
+      const reintroForm = document.getElementById('reintro-form');
+      const reintroListEl = document.getElementById('reintro-list');
+
+      const copySummaryBtn = document.getElementById('copy-summary-btn');
+      const weeklySummaryTextEl = document.getElementById('weekly-summary-text');
+
+      // Default Day Data Schema
+      function createEmptyDayData() {
+        return {
+          checklist: {
+            nutrition: false,
+            logging: false,
+            movement: false,
+            hydration: false,
+            growth: false,
+            recovery: false
+          },
+          waterCups: 0,
+          workoutNotes: '',
+          sleepHours: '',
+          meals: [],
+          biofeedback: {
+            energy: 7,
+            digestion: 7,
+            sleep: 7,
+            clarity: 7,
+            touched: false
+          },
+          foodInsights: ''
+        };
+      }
+
+      // Safe localStorage Load/Save
+      function loadDayData(day) {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFIX + day);
+          if (!raw) return createEmptyDayData();
+          const parsed = JSON.parse(raw);
+          return Object.assign(createEmptyDayData(), parsed, {
+            checklist: Object.assign(createEmptyDayData().checklist, parsed.checklist || {}),
+            biofeedback: Object.assign(createEmptyDayData().biofeedback, parsed.biofeedback || {})
+          });
+        } catch (err) {
+          console.error('Error loading day data:', err);
+          return createEmptyDayData();
+        }
+      }
+
+      function saveDayData(day, data) {
+        try {
+          localStorage.setItem(STORAGE_PREFIX + day, JSON.stringify(data));
+          flashSavedIndicator();
+        } catch (err) {
+          console.error('Error saving day data:', err);
+          showToast('Storage full or unavailable on this browser.');
+        }
+      }
+
+      function loadReintroData() {
+        try {
+          const raw = localStorage.getItem(REINTRO_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveReintroData(list) {
+        try {
+          localStorage.setItem(REINTRO_STORAGE_KEY, JSON.stringify(list));
+          flashSavedIndicator();
+        } catch (err) {
+          showToast('Could not save reintroduction entry.');
+        }
+      }
+
+      let saveTimer = null;
+      function flashSavedIndicator() {
+        if (!saveIndicator) return;
+        saveIndicator.classList.remove('opacity-50');
+        saveIndicator.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Saved';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          saveIndicator.classList.add('opacity-50');
+        }, 1200);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastBox.textContent = msg;
+        toastBox.classList.remove('opacity-0', 'pointer-events-none');
+        toastBox.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBox.classList.remove('opacity-100');
+          toastBox.classList.add('opacity-0', 'pointer-events-none');
+        }, 2500);
+      }
+
+      // Check if a day is "Won" (all 6 standards checked)
+      function isDayWon(data) {
+        const c = data.checklist;
+        return !!(c.nutrition && c.logging && c.movement && c.hydration && c.growth && c.recovery);
+      }
+
+      // Populate Day 1-50 Dropdown
+      function initDaySelector() {
+        daySelector.innerHTML = '';
+        for (let d = 1; d <= TOTAL_DAYS; d++) {
+          const opt = document.createElement('option');
+          opt.value = d;
+          const phase = d <= 42 ? 'P1' : 'P2';
+          opt.textContent = `Day ${d} of 50 (${phase})`;
+          daySelector.appendChild(opt);
+        }
+      }
+
+      // Render Header Stats & Progress Bar
+      function renderHeaderStats(data) {
+        daySelector.value = currentDay;
+        prevDayBtn.disabled = currentDay <= 1;
+        nextDayBtn.disabled = currentDay >= TOTAL_DAYS;
+        prevDayBtn.classList.toggle('opacity-40', currentDay <= 1);
+        nextDayBtn.classList.toggle('opacity-40', currentDay >= TOTAL_DAYS);
+
+        // Phase Badge
+        if (currentDay <= 42) {
+          phaseBadge.textContent = 'Phase 1: Elimination (Days 1–42)';
+          phaseBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-driven-copper text-white shadow-sm';
+        } else {
+          phaseBadge.textContent = 'Phase 2: Reintroduction (Days 43–50)';
+          phaseBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-600 text-white shadow-sm';
+        }
+
+        // Daily Progress
+        const c = data.checklist;
+        const completedCount = [c.nutrition, c.logging, c.movement, c.hydration, c.growth, c.recovery].filter(Boolean).length;
+        const pct = Math.round((completedCount / 6) * 100);
+
+        progressDayLabel.textContent = currentDay;
+        checklistDayNum.textContent = currentDay;
+        document.querySelectorAll('.current-day-inline').forEach(el => {
+          el.textContent = currentDay;
+        });
+
+        progressText.textContent = `${completedCount} / 6 Standards (${pct}%)`;
+        progressBar.style.width = `${pct}%`;
+
+        const won = completedCount === 6;
+        dayWonBadge.classList.toggle('hidden', !won);
+        progressBar.classList.toggle('bg-emerald-500', won);
+        progressBar.classList.toggle('bg-driven-copper', !won);
+
+        // Total Days Won across 1–50
+        let totalWon = 0;
+        for (let d = 1; d <= TOTAL_DAYS; d++) {
+          if (isDayWon(loadDayData(d))) totalWon++;
+        }
+        daysWonCountEl.textContent = totalWon;
+      }
+
+      // Render Interactive 10+ Cup Water Tracker
+      function renderWaterCups(data) {
+        waterCountLabel.textContent = data.waterCups;
+        waterCupsGrid.innerHTML = '';
+        for (let i = 1; i <= 10; i++) {
+          const filled = i <= data.waterCups;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `h-10 rounded-lg border text-xs font-bold flex items-center justify-center transition active:scale-95 ${
+            filled
+              ? 'bg-sky-500 border-sky-600 text-white shadow-sm'
+              : 'bg-white border-slate-300 text-slate-400 hover:border-sky-400'
+          }`;
+          btn.setAttribute('aria-label', `Water cup ${i}`);
+          btn.textContent = i === 10 ? '10+' : i;
+          btn.addEventListener('click', () => {
+            const current = loadDayData(currentDay);
+            current.waterCups = current.waterCups === i ? i - 1 : i;
+            if (current.waterCups >= 8) {
+              current.checklist.hydration = true;
+            }
+            saveDayData(currentDay, current);
+            renderCurrentDay();
+          });
+          waterCupsGrid.appendChild(btn);
+        }
+      }
+
+      // Render Logged Meals List
+      function renderMealsList(data) {
+        mealCountBadge.textContent = `${data.meals.length} ${data.meals.length === 1 ? 'meal' : 'meals'}`;
+        if (data.meals.length === 0) {
+          mealsListEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">No meals logged for Day ${currentDay} yet.</div>`;
+          return;
+        }
+        mealsListEl.innerHTML = data.meals.map((m, idx) => {
+          const tagsHtml = (m.tags || []).map(tag => {
+            const isWarning = ['Bloated', 'Sluggish / Fog', 'Cravings'].includes(tag);
+            const cls = isWarning
+              ? 'bg-rose-50 text-rose-700 border-rose-200'
+              : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+            return `<span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full border ${cls}">${escapeHtml(tag)}</span>`;
+          }).join(' ');
+          return `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-extrabold uppercase tracking-wide text-driven-copper">${escapeHtml(m.type)}</span>
+                  ${m.time ? `<span class="text-xs text-slate-400 font-medium">${escapeHtml(m.time)}</span>` : ''}
+                </div>
+                <p class="text-sm font-semibold text-driven-navy mt-1 break-words">${escapeHtml(m.ingredients)}</p>
+                ${tagsHtml ? `<div class="flex flex-wrap gap-1.5 mt-2">${tagsHtml}</div>` : ''}
+                ${m.notes ? `<p class="text-xs text-slate-600 mt-1.5 italic">"${escapeHtml(m.notes)}"</p>` : ''}
+              </div>
+              <button type="button" data-delete-meal="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" aria-label="Delete meal">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        mealsListEl.querySelectorAll('[data-delete-meal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-delete-meal'), 10);
+            const current = loadDayData(currentDay);
+            current.meals.splice(idx, 1);
+            saveDayData(currentDay, current);
+            renderCurrentDay();
+            showToast('Meal removed.');
+          });
+        });
+      }
+
+      // Render Reintroduction Entries
+      function renderReintroList() {
+        const list = loadReintroData();
+        if (list.length === 0) {
+          reintroListEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">No reintroduction tests logged yet. Start on Day 43 (Week 7+).</div>`;
+          return;
+        }
+        reintroListEl.innerHTML = list.map((item, idx) => {
+          let badgeCls = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+          if (item.verdict === 'Limit') badgeCls = 'bg-amber-100 text-amber-800 border-amber-200';
+          if (item.verdict === 'Avoid') badgeCls = 'bg-rose-100 text-rose-800 border-rose-200';
+          return `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sm font-extrabold text-driven-navy">${escapeHtml(item.food)}</span>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeCls}">${escapeHtml(item.verdict)}</span>
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5">Test Date: ${escapeHtml(item.date)}</div>
+                </div>
+                <button type="button" data-delete-reintro="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" aria-label="Delete entry">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-xs">
+                <div class="bg-white border border-slate-200 rounded-lg p-2"><span class="block font-bold text-slate-400 uppercase text-[10px]">Digestion</span>${escapeHtml(item.digestion || '—')}</div>
+                <div class="bg-white border border-slate-200 rounded-lg p-2"><span class="block font-bold text-slate-400 uppercase text-[10px]">Energy</span>${escapeHtml(item.energy || '—')}</div>
+                <div class="bg-white border border-slate-200 rounded-lg p-2"><span class="block font-bold text-slate-400 uppercase text-[10px]">Sleep</span>${escapeHtml(item.sleep || '—')}</div>
+                <div class="bg-white border border-slate-200 rounded-lg p-2"><span class="block font-bold text-slate-400 uppercase text-[10px]">Skin/Joints</span>${escapeHtml(item.skin || '—')}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        reintroListEl.querySelectorAll('[data-delete-reintro]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-delete-reintro'), 10);
+            const list = loadReintroData();
+            list.splice(idx, 1);
+            saveReintroData(list);
+            renderReintroList();
+            showToast('Reintroduction entry removed.');
+          });
+        });
+      }
+
+      // Render 7-Day Rolling Weekly Summary
+      function renderWeeklySummary() {
+        const startDay = Math.max(1, currentDay - 6);
+        const endDay = Math.max(startDay, currentDay);
+        document.getElementById('weekly-range-label').textContent = `Days ${startDay}–${endDay}`;
+
+        let wonCount = 0;
+        let loggedDaysCount = 0;
+        let sumEnergy = 0, sumDigestion = 0, sumSleep = 0, sumClarity = 0;
+        let ratedDays = 0;
+
+        for (let d = startDay; d <= endDay; d++) {
+          const data = loadDayData(d);
+          if (isDayWon(data)) wonCount++;
+          if (data.meals.length > 0 || data.checklist.logging) loggedDaysCount++;
+          if (data.biofeedback && data.biofeedback.touched) {
+            sumEnergy += Number(data.biofeedback.energy);
+            sumDigestion += Number(data.biofeedback.digestion);
+            sumSleep += Number(data.biofeedback.sleep);
+            sumClarity += Number(data.biofeedback.clarity);
+            ratedDays++;
+          }
+        }
+
+        const avg = (sum) => ratedDays > 0 ? (sum / ratedDays).toFixed(1) : '—';
+        document.getElementById('wk-days-won').textContent = wonCount;
+        document.getElementById('wk-avg-energy').textContent = avg(sumEnergy);
+        document.getElementById('wk-avg-digestion').textContent = avg(sumDigestion);
+        document.getElementById('wk-avg-sleep').textContent = avg(sumSleep);
+        document.getElementById('wk-avg-clarity').textContent = avg(sumClarity);
+
+        const summaryLines = [
+          `THE DRIVEN 50 — WEEKLY CHECK-IN SUMMARY`,
+          `Range: Days ${startDay}–${endDay} (Phase ${currentDay <= 42 ? '1: Elimination' : '2: Reintroduction'})`,
+          `• Days All 6 Standards Won: ${wonCount} / 7`,
+          `• Days Food & Biofeedback Logged: ${loggedDaysCount} / 7`,
+          `• Avg Energy & Training Output: ${avg(sumEnergy)} / 10`,
+          `• Avg Digestion & Gut Comfort: ${avg(sumDigestion)} / 10`,
+          `• Avg Sleep Quality & Recovery: ${avg(sumSleep)} / 10`,
+          `• Avg Mental Clarity & Mood: ${avg(sumClarity)} / 10`
+        ];
+        weeklySummaryTextEl.textContent = summaryLines.join('\n');
+      }
+
+      // Render All Current Day Fields
+      function renderCurrentDay() {
+        const data = loadDayData(currentDay);
+        renderHeaderStats(data);
+
+        // Checklist checkboxes
+        document.querySelectorAll('.std-checkbox').forEach(cb => {
+          const key = cb.getAttribute('data-std');
+          cb.checked = !!data.checklist[key];
+        });
+
+        renderWaterCups(data);
+        workoutNotesInput.value = data.workoutNotes || '';
+        sleepHoursInput.value = data.sleepHours || '';
+
+        renderMealsList(data);
+
+        // Sliders
+        ['energy', 'digestion', 'sleep', 'clarity'].forEach(metric => {
+          const val = data.biofeedback[metric] || 7;
+          const slider = document.getElementById(`slider-${metric}`);
+          const label = document.getElementById(`val-${metric}`);
+          if (slider) slider.value = val;
+          if (label) label.textContent = val;
+        });
+
+        foodInsightsInput.value = data.foodInsights || '';
+        renderWeeklySummary();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Event Listeners: Navigation Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            const active = b.getAttribute('data-tab') === target;
+            b.className = `tab-btn flex-1 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition ${
+              active ? 'bg-driven-navy text-white' : 'text-slate-600 hover:bg-slate-100'
+            }`;
+          });
+          document.querySelectorAll('.tab-panel').forEach(panel => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+          });
+          if (target === 'weekly') renderWeeklySummary();
+        });
+      });
+
+      // Day Navigation
+      daySelector.addEventListener('change', (e) => {
+        currentDay = parseInt(e.target.value, 10) || 1;
+        renderCurrentDay();
+      });
+      prevDayBtn.addEventListener('click', () => {
+        if (currentDay > 1) {
+          currentDay--;
+          renderCurrentDay();
+        }
+      });
+      nextDayBtn.addEventListener('click', () => {
+        if (currentDay < TOTAL_DAYS) {
+          currentDay++;
+          renderCurrentDay();
+        }
+      });
+
+      // Checkboxes
+      document.querySelectorAll('.std-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const key = cb.getAttribute('data-std');
+          const data = loadDayData(currentDay);
+          data.checklist[key] = cb.checked;
+          saveDayData(currentDay, data);
+          renderHeaderStats(data);
+          renderWeeklySummary();
+        });
+      });
+
+      // Workout & Sleep Notes
+      workoutNotesInput.addEventListener('input', () => {
+        const data = loadDayData(currentDay);
+        data.workoutNotes = workoutNotesInput.value;
+        saveDayData(currentDay, data);
+      });
+      sleepHoursInput.addEventListener('input', () => {
+        const data = loadDayData(currentDay);
+        data.sleepHours = sleepHoursInput.value;
+        saveDayData(currentDay, data);
+      });
+
+      // Biofeedback Tag Selector Buttons
+      document.querySelectorAll('.bio-tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tag = btn.getAttribute('data-tag');
+          const isWarning = ['Bloated', 'Sluggish / Fog', 'Cravings'].includes(tag);
+          if (selectedBioTags.has(tag)) {
+            selectedBioTags.delete(tag);
+            btn.className = 'bio-tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 bg-white transition';
+          } else {
+            selectedBioTags.add(tag);
+            btn.className = isWarning
+              ? 'bio-tag-btn px-3 py-1.5 rounded-full text-xs font-bold border border-rose-500 text-rose-700 bg-rose-50 transition'
+              : 'bio-tag-btn px-3 py-1.5 rounded-full text-xs font-bold border border-driven-copper text-driven-navy bg-driven-copper-light transition';
+          }
+        });
+      });
+
+      // Meal Form Submit
+      mealForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ingredients = mealIngredientsInput.value.trim();
+        if (!ingredients) return;
+        const data = loadDayData(currentDay);
+        data.meals.push({
+          type: mealTypeInput.value,
+          time: mealTimeInput.value,
+          ingredients,
+          tags: Array.from(selectedBioTags),
+          notes: mealNotesInput.value.trim()
+        });
+        data.checklist.logging = true;
+        saveDayData(currentDay, data);
+
+        // Reset form
+        mealIngredientsInput.value = '';
+        mealNotesInput.value = '';
+        selectedBioTags.clear();
+        document.querySelectorAll('.bio-tag-btn').forEach(btn => {
+          btn.className = 'bio-tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 text-slate-700 bg-white transition';
+        });
+
+        renderCurrentDay();
+        showToast(`Meal logged to Day ${currentDay}!`);
+      });
+
+      // Evening Biofeedback Sliders
+      document.querySelectorAll('.bio-slider').forEach(slider => {
+        slider.addEventListener('input', () => {
+          const metric = slider.getAttribute('data-metric');
+          const val = Number(slider.value);
+          document.getElementById(`val-${metric}`).textContent = val;
+          const data = loadDayData(currentDay);
+          data.biofeedback[metric] = val;
+          data.biofeedback.touched = true;
+          saveDayData(currentDay, data);
+          renderWeeklySummary();
+        });
+      });
+
+      // Personal Food Insights
+      foodInsightsInput.addEventListener('input', () => {
+        const data = loadDayData(currentDay);
+        data.foodInsights = foodInsightsInput.value;
+        saveDayData(currentDay, data);
+      });
+
+      // Reintroduction Form Submit
+      reintroForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const list = loadReintroData();
+        list.unshift({
+          food: document.getElementById('reintro-food').value.trim(),
+          date: document.getElementById('reintro-date').value,
+          digestion: document.getElementById('reintro-digestion').value.trim(),
+          energy: document.getElementById('reintro-energy').value.trim(),
+          sleep: document.getElementById('reintro-sleep').value.trim(),
+          skin: document.getElementById('reintro-skin').value.trim(),
+          verdict: document.getElementById('reintro-verdict').value
+        });
+        saveReintroData(list);
+        reintroForm.reset();
+        renderReintroList();
+        showToast('Reintroduction test saved!');
+      });
+
+      // Copy Weekly Summary for Google Form Check-In (using document.execCommand for iframe safety)
+      copySummaryBtn.addEventListener('click', () => {
+        const text = weeklySummaryTextEl.textContent;
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Weekly summary copied! Paste into your Google Form.');
+        } catch (err) {
+          showToast('Copy failed — please select and copy manually.');
+        }
+        document.body.removeChild(textarea);
+      });
+
+      // Initialize App
+      initDaySelector();
+      renderCurrentDay();
+      renderReintroList();
+    })();
+  </script>
+</body>
+</html>
